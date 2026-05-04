@@ -1,0 +1,89 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.center {
+    text-align: center;
+    align-content: center;
+}
+
+.spaceAround {
+    margin: 20px 0;
+}
+
+.darkbg {
+    background-color: rgba(0, 0, 0, 0.835);
+    color: rgb(255, 255, 255);
+}
+
+main {
+    margin: 0 auto;
+}
+
+.tagBtn {
+    background-color: rgba(0, 0, 0, 0.835);
+    color: rgb(255, 255, 255);
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    margin: 4px;
+    width: 100%
+}
+
+.galleryImgContainer {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    gap: 10px;
+    margin: 10px 0;
+    padding: 0;
+    justify-content: center;
+}
+
+.galleryImgContainer>* {
+    width: 100%;
+}
+
+.imgItem {
+    width: 100%;
+    height: 100%;
+}
+
+header {
+    margin-bottom: 20px;
+    height: 120px
+}
+
+footer {
+    margin-top: 20px;
+    height: 80px
+}
+
+@media (min-width: 768px) {
+
+    .tagBtn,
+    .galleryImgContainer>* {
+        width: calc(50% - 5px)
+    }
+}
+
+@media (min-width: 768px) {
+
+    .tagBtn,
+    .galleryImgContainer>* {
+        width: calc(33.3% - 6.6px)
+    }
+}
+
+@media (min-width: 992px) {
+
+    .tagBtn,
+    .galleryImgContainer>* {
+        width: calc(25% - 8px)
+    }
+}
+
+@media (min-width: 1200px) {}
