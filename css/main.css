@@ -32,6 +32,11 @@ main {
     margin: 4px;
     width: 100%
 }
+.mainImgContainer img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
 
 .galleryImgContainer {
     display: flex;
@@ -46,6 +51,9 @@ main {
 .galleryImgContainer>* {
     width: 100%;
 }
+
+
+
 
 .imgItem {
     width: 100%;
