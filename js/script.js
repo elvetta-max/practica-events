@@ -82,13 +82,17 @@ const createButtons = tagList => {
     btnContainer.append(fragment)
 }
 
+/***
+ * this get invoked when function removes the old images whose 
+ * tag is not the current we want to show.
+*/
 const keepValidImages = (tag) => {
 
-    // get images that are currently on the screen
+    // get img elements that are currently on the screen
     const currentImgElements = galleryImgContainer.querySelectorAll('.imgItem');
     //console.log(currentImgElements)
 
-    // remove images that dont have the clicked tag
+    // remove img elements who have different tag than the current clicked one.
     currentImgElements.forEach(img => {
         const itemTags = img.getAttribute('data-tags').split(',');
         // console.log(itemTags)
@@ -98,9 +102,17 @@ const keepValidImages = (tag) => {
     });
 }
 
-const getMainImg = () => {
-    return mainImgContainer.querySelector('img')
-}
+/***
+ * This function checks if an image already in the dom, it returns boolean value.
+ */
+const isAlreadyDisplayed = (src) => galleryImgContainer.querySelector(`img[src="${src}"]`);
+
+
+/***
+ * This function simply returns the current main img.
+ */
+const getMainImg = () => mainImgContainer.querySelector('img')
+
 const setMainImg = (imageData) => {
     let mainImg = document.createElement('IMG')
     mainImg.src = imageData.src
@@ -113,33 +125,32 @@ const setMainImg = (imageData) => {
 // Showing images by tag after button click.
 const showGalleryImages = selectedTag => {
 
-    // keep valid images that have commun tag on the dom.
+    /*** 
+     * Keep only valid images that have commun tag.
+     * Others that have different tags than the actual be removed. 
+    */
     keepValidImages(selectedTag)
 
-    // get valid images that will remains on the screen after next tag click
-    const validImages = getImageByTag(selectedTag);
+    /**
+     * We get next images we want to show who has the wanted tag.
+     */
+    const imagesWeWantToShow = getImageByTag(selectedTag);
     const fragment = document.createDocumentFragment();
 
-    validImages.forEach(imageData => {
+    imagesWeWantToShow.forEach(imageData => {
 
         //console.log(imageData)
-
-        // Check if the current image is already in the dom by comparing with 'src' property
-        //return img element if existing ,otherwise null 
-        const isAlreadyDisplayed = galleryImgContainer.querySelector(`img[src="${imageData.src}"]`);
-
-        //console.log(isAlreadyDisplayed)
+        //console.log(isAlreadyDisplayed(imageData.src))
 
         // if null means isnot displayed so we need to add the current img to dom
-        if (!isAlreadyDisplayed) {
+        if (!isAlreadyDisplayed(imageData.src)) {
             const singleImgContainer = document.createElement('DIV');
             const img = document.createElement('IMG');
 
             img.alt = imageData.alt;
             img.src = imageData.src;
             img.title = imageData.title;
-            img.classList = 'imgItem';
-            //      img.setAttribute('data-tags', imageData.tags);
+            img.classList.add('imgItem')
             img.dataset.tags = imageData.tags
 
             singleImgContainer.append(img);
@@ -164,17 +175,26 @@ btnContainer.addEventListener("click", e => {
 
 const swapMainImg = (oldImg, newImg) => {
     if (oldImg) {
+
         // save data in temporary variables
         const tempSrc = oldImg.src;
         const tempAlt = oldImg.alt;
         const tempTitle = oldImg.title;
         const tempTags = oldImg.dataset.tags;
 
-        // swap properties
-        oldImg.src = newImg.src;
-        oldImg.alt = newImg.alt;
-        oldImg.title = newImg.title;
-        oldImg.dataset.tags = newImg.dataset.tags;
+        if (!isAlreadyDisplayed(oldImg)) {
+
+            console.log(`image ${oldImg} already exists in the gallery`)
+            console.log(oldImg)
+            oldImg.parentElement.remove
+        } else {
+            // swap properties
+            oldImg.src = newImg.src;
+            oldImg.alt = newImg.alt;
+            oldImg.title = newImg.title;
+            oldImg.dataset.tags = newImg.dataset.tags;
+        }
+
 
         newImg.src = tempSrc;
         newImg.alt = tempAlt;
